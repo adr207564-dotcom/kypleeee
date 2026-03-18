@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kyplee market</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial;
+  background: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9') no-repeat center center/cover;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+.overlay {
+  background: rgba(0,0,0,0.7);
+  padding: 20px;
+  border-radius: 15px;
+}
+input {
+  padding: 15px;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 10px;
+  border: none;
+  margin-top: 15px;
+}
+.card {
+  margin-top: 25px;
+  background: #1e293bcc;
+  padding: 20px;
+  border-radius: 15px;
+  display: inline-block;
+  width: 90%;
+  max-width: 350px;
+}
+img {
+  width: 100%;
+  border-radius: 10px;
+}
+.btn {
+  display: block;
+  margin-top: 15px;
+  padding: 12px;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+<h1>📱 KYPLE MARKET</h1>
+<p>Ketik nama iPhone atau "stok tersedia"</p>
+
+<input type="text" id="input" placeholder="Contoh: iphone 11">
+
+<div id="output"></div>
+</div>
+
+<script>
+const nomorWA = "6282115672357"; // 
+
+const produk = {
+  "iphone 11": {
+    harga: "Rp 3.000.000",
+    stok: 5,
+    gambar: "https://via.placeholder.com/300",
+    spesifikasi: "RAM 4GB, Storage 64GB, Kamera 12MP, Baterai 3110mAh"
+  },
+  "iphone 12": {
+    harga: "Rp 4.500.000",
+    stok: 3,
+    gambar: "https://via.placeholder.com/300",
+    spesifikasi: "RAM 4GB, Storage 128GB, Kamera 12MP, OLED Display"
+  },
+  "iphone 13": {
+    harga: "Rp 6.500.000",
+    stok: 2,
+    gambar: "https://via.placeholder.com/300",
+    spesifikasi: "RAM 6GB, Storage 128GB, Kamera 12MP, A15 Bionic"
+  }
+};
+
+const input = document.getElementById("input");
+const output = document.getElementById("output");
+
+input.addEventListener("input", function() {
+  let text = input.value.toLowerCase();
+
+  // CEK PRODUK
+  if (produk[text]) {
+    let p = produk[text];
+
+    output.innerHTML = `
+      <div class="card">
+        <img src="${p.gambar}">
+        <h2>${text.toUpperCase()}</h2>
+        <p>💰 ${p.harga}</p>
+        <p>📦 Stok: ${p.stok} unit</p>
+        <p>⚙️ ${p.spesifikasi}</p>
+
+        <a class="btn" href="https://wa.me/${nomorWA}?text=Saya%20mau%20order%20${text}%20(${p.harga})">
+          🛒 ORDER SEKARANG
+        </a>
+      </div>
+    `;
+  }
+
+  // CEK STOK GLOBAL
+  else if (text.includes("stok")) {
+    let hasil = "<div class='card'><h3>📦 Stok Tersedia</h3>";
+
+    for (let key in produk) {
+      hasil += `<p>${key.toUpperCase()} : ${produk[key].stok} unit</p>`;
+    }
+
+    hasil += "</div>";
+    output.innerHTML = hasil;
+  }
+
+  // TIDAK DITEMUKAN
+  else {
+    output.innerHTML = "<p>❌ Produk tidak ditemukan</p>";
+  }
+});
+</script>
+
+</body>
+</html>
